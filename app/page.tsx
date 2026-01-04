@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Navbar } from "@/components/navbar"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Target, Users, TrendingUp, Sparkles, ClipboardCheck } from "lucide-react"
+import { ArrowRight, Target, Users, TrendingUp, ClipboardCheck } from "lucide-react"
 
 export default function AboutPage() {
   const router = useRouter()
@@ -43,7 +43,7 @@ export default function AboutPage() {
         {/* Hero Section */}
         <section className="mb-20 text-center">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#5483B3]/10 px-4 py-2 text-sm font-medium text-[#052659]">
-            <Sparkles className="h-4 w-4" />
+            <ClipboardCheck className="h-4 w-4" />
             AI-Powered Career Guidance
           </div>
           <h1 className="mb-6 text-5xl font-bold text-[#021024] text-balance">Your Personal AI Career Mentor</h1>

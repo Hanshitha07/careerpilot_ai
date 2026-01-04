@@ -15,19 +15,19 @@ interface UserData {
 }
 
 const sidebarModules = [
-  { id: "home", name: "Home", icon: Home, color: "text-[#5483B3]", href: "/dashboard/home" },
-  { id: "chat", name: "AI Career Chat", icon: MessageSquare, color: "text-[#5483B3]", href: "/dashboard/chat" },
+  { id: "home", name: "Home", icon: Home, color: "text-[#052659]", href: "/dashboard/home" },
+  { id: "chat", name: "AI Career Chat", icon: MessageSquare, color: "text-[#052659]", href: "/dashboard/chat" },
   { id: "resume", name: "Resume Analyzer", icon: FileText, color: "text-[#052659]", href: "/dashboard/resume" },
-  { id: "roadmap", name: "Skill Roadmap", icon: Map, color: "text-[#7DA0CA]", href: "/dashboard/roadmap" },
+  { id: "roadmap", name: "Skill Roadmap", icon: Map, color: "text-[#052659]", href: "/dashboard/roadmap" },
   { id: "jobs", name: "Job Matching", icon: Briefcase, color: "text-[#052659]", href: "/dashboard/jobs" },
   {
     id: "tracker",
     name: "Application Tracker",
     icon: ClipboardList,
-    color: "text-[#7DA0CA]",
+    color: "text-[#052659]",
     href: "/dashboard/tracker",
   },
-  { id: "network", name: "Network Builder", icon: Users, color: "text-[#5483B3]", href: "/dashboard/network" },
+  { id: "network", name: "Network Builder", icon: Users, color: "text-[#052659]", href: "/dashboard/network" },
 ]
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {

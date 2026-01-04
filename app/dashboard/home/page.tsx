@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
 import {
   MessageSquare,
   FileText,
@@ -10,9 +9,10 @@ import {
   Briefcase,
   ClipboardList,
   Users,
-  TrendingUp,
-  Clock,
-  Sparkles,
+  CheckCircle,
+  Target,
+  Rocket,
+  ArrowRight,
 } from "lucide-react"
 import Link from "next/link"
 
@@ -106,38 +106,34 @@ export default function DashboardHomePage() {
   return (
     <div className="h-full overflow-y-auto">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-[#23314A] to-[#23314A]/90 px-6 py-12 text-white">
+      <section className="bg-gradient-to-br from-[#052659] to-[#021024] px-6 py-12 text-white">
         <div className="mx-auto max-w-6xl">
           <h1 className="mb-3 text-4xl font-bold text-balance">Welcome back, {getFirstName(userData.fullName)}! 👋</h1>
-          <p className="mb-8 text-lg text-white/90">
-            Your career in <span className="font-semibold text-[#DB8084]">{userData.careerField}</span> is looking
-            bright
-          </p>
+          <p className="mb-8 text-lg text-white/90">Let's continue building your career journey together</p>
 
-          {/* Stats */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div className="rounded-lg border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
               <div className="mb-2 flex items-center gap-2">
-                <TrendingUp className="h-5 w-5 text-[#DB8084]" />
-                <span className="text-sm font-medium text-white/80">Career Readiness</span>
+                <Target className="h-5 w-5 text-[#C1E8FF]" />
+                <span className="text-sm font-medium text-white/80">Active Tools</span>
               </div>
-              <p className="text-3xl font-bold">95%</p>
+              <p className="text-3xl font-bold">6 Modules</p>
             </div>
 
             <div className="rounded-lg border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
               <div className="mb-2 flex items-center gap-2">
-                <Clock className="h-5 w-5 text-[#DB8084]" />
-                <span className="text-sm font-medium text-white/80">AI Support</span>
+                <CheckCircle className="h-5 w-5 text-[#C1E8FF]" />
+                <span className="text-sm font-medium text-white/80">Tasks Completed</span>
               </div>
-              <p className="text-3xl font-bold">24/7</p>
+              <p className="text-3xl font-bold">0 / 10</p>
             </div>
 
             <div className="rounded-lg border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
               <div className="mb-2 flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-[#DB8084]" />
-                <span className="text-sm font-medium text-white/80">Opportunities</span>
+                <Rocket className="h-5 w-5 text-[#C1E8FF]" />
+                <span className="text-sm font-medium text-white/80">Career Goals</span>
               </div>
-              <p className="text-3xl font-bold">1000+</p>
+              <p className="text-3xl font-bold">3 Active</p>
             </div>
           </div>
         </div>
@@ -152,30 +148,35 @@ export default function DashboardHomePage() {
             {features.map((feature) => {
               const Icon = feature.icon
               return (
-                <Card
-                  key={feature.id}
-                  className={`group border border-[#7DA0CA]/20 ${feature.borderColor} border-t-4 shadow-md transition-all hover:shadow-lg`}
-                >
-                  <CardHeader>
-                    <div className={`mb-3 inline-flex rounded-lg ${feature.bgColor} p-3 ${feature.color}`}>
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <CardTitle className="text-lg text-[#021024]">{feature.title}</CardTitle>
-                    <CardDescription className="text-sm leading-relaxed text-[#052659]">
-                      {feature.description}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <Link href={feature.href}>
-                      <Button
-                        variant="ghost"
-                        className="w-full justify-start text-[#5483B3] hover:bg-[#5483B3]/10 hover:text-[#052659]"
+                <Link href={feature.href} key={feature.id} className="block group">
+                  <Card
+                    className={`h-full border-2 border-transparent ${feature.borderColor} border-t-4 shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-105 hover:border-[#5483B3]/30 overflow-hidden relative`}
+                  >
+                    <div
+                      className={`absolute inset-0 ${feature.bgColor} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
+                    />
+
+                    <CardHeader className="relative z-10">
+                      <div
+                        className={`mb-4 inline-flex rounded-xl ${feature.bgColor} p-4 ${feature.color} shadow-md group-hover:shadow-xl transition-all duration-300 group-hover:scale-110`}
                       >
-                        Learn More →
-                      </Button>
-                    </Link>
-                  </CardContent>
-                </Card>
+                        <Icon className="h-7 w-7" />
+                      </div>
+                      <CardTitle className="text-xl font-bold text-[#021024] mb-2 group-hover:text-[#052659] transition-colors">
+                        {feature.title}
+                      </CardTitle>
+                      <CardDescription className="text-sm leading-relaxed text-[#052659]/80 group-hover:text-[#052659] transition-colors">
+                        {feature.description}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent className="relative z-10">
+                      <div className="flex items-center gap-2 text-[#5483B3] font-semibold group-hover:text-[#052659] transition-colors">
+                        <span>Explore Tool</span>
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
               )
             })}
           </div>
