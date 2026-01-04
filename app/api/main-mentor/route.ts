@@ -100,20 +100,54 @@ Do NOT immediately ask for resume. Let the conversation flow naturally.
 }
 
 // Resume Analyzer Agent
+// Resume Analyzer Agent (REAL)
 async function resumeAnalyzerNode(messages: Message[]): Promise<string> {
-  const prompt = `
-You are the Resume Analyzer Agent.
-Expertise ONLY: Parse resume text, spot gaps, suggest improvements
-Be precise and professional.
+  // 🔹 Extract resume text from messages
+  const resumeText =
+    messages
+      .map((m) => m.content)
+      .join("\n")
+      .slice(0, 6000) // safety limit
+
+  // 🔹 Call Resume Analyzer API
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_BASE_URL || ""}/api/resume-analyzer`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ resumeText }),
+    }
+  )
+
+  const analysis = await response.json()
+
+  // 🔹 Mentor-style summarization
+  return `
+I've reviewed your resume carefully. Here's a clear breakdown 👇
+
+✅ **Strengths**
+${analysis.strengths.map((s: string) => `• ${s}`).join("\n")}
+
+⚠️ **Gaps**
+${analysis.gaps.map((g: string) => `• ${g}`).join("\n")}
+
+🛠 **Improvements**
+${analysis.improvements.map((i: string) => `• ${i}`).join("\n")}
+
+📊 **Match Score**
+${analysis.matchScore}/100 for a Software Engineer role
+
+👉 **Next Step**
+Focus first on fixing the gaps above.  
+Once done, I can:
+• Create a learning roadmap  
+• Suggest jobs  
+• Help rewrite resume sections  
+
+Tell me what you want to tackle next.
 `
-
-  const analyzerMessages: Message[] = [
-    { role: "system", content: prompt },
-    ...messages.filter((m) => m.role !== "system"),
-  ]
-
-  return await callGroq(analyzerMessages, 0.6)
 }
+
 
 // Job Matcher Agent
 async function jobMatcherNode(messages: Message[]): Promise<string> {
