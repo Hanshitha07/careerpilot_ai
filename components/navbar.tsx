@@ -34,8 +34,8 @@ export function Navbar() {
 
         <div className="flex items-center gap-8">
           <Link
-            href="/"
-            className={`font-medium ${pathname === "/" ? "text-[#021024]" : "text-[#052659] hover:text-[#021024]"}`}
+            href="/about"
+            className={`font-medium ${pathname === "/about" ? "text-[#021024]" : "text-[#052659] hover:text-[#021024]"}`}
           >
             About
           </Link>
