@@ -156,20 +156,22 @@ export default function DashboardHomePage() {
                       className={`absolute inset-0 ${feature.bgColor} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
                     />
 
-                    <CardHeader className="relative z-10">
-                      <div
-                        className={`mb-4 inline-flex rounded-xl ${feature.bgColor} p-4 ${feature.color} shadow-md group-hover:shadow-xl transition-all duration-300 group-hover:scale-110`}
-                      >
-                        <Icon className="h-7 w-7" />
+                    <CardHeader className="relative z-10 pb-3">
+                      <div className="flex items-center gap-3 mb-3">
+                        <div
+                          className={`flex-shrink-0 rounded-xl ${feature.bgColor} p-3 ${feature.color} shadow-md group-hover:shadow-xl transition-all duration-300 group-hover:scale-110`}
+                        >
+                          <Icon className="h-6 w-6" />
+                        </div>
+                        <CardTitle className="text-lg font-bold text-[#021024] group-hover:text-[#052659] transition-colors">
+                          {feature.title}
+                        </CardTitle>
                       </div>
-                      <CardTitle className="text-xl font-bold text-[#021024] mb-2 group-hover:text-[#052659] transition-colors">
-                        {feature.title}
-                      </CardTitle>
                       <CardDescription className="text-sm leading-relaxed text-[#052659]/80 group-hover:text-[#052659] transition-colors">
                         {feature.description}
                       </CardDescription>
                     </CardHeader>
-                    <CardContent className="relative z-10">
+                    <CardContent className="relative z-10 pt-0">
                       <div className="flex items-center gap-2 text-[#5483B3] font-semibold group-hover:text-[#052659] transition-colors">
                         <span>Explore Tool</span>
                         <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
